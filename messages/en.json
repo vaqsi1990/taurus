@@ -396,5 +396,18 @@
       "dbUnconfigured": "Service is temporarily unavailable. Please try again shortly.",
       "server": "Something went wrong. Please try again."
     }
+  },
+  "Partners": {
+    "eyebrow": "Partners & Logistics",
+    "title": "Official US Auctions & Shipping Lines",
+    "badge": "Direct Licensed Access",
+    "items": {
+      "copart": "US Auto Auction",
+      "iaai": "Insurance Auctions",
+      "manheim": "Dealer Clean Title",
+      "carfax": "VIN Verification",
+      "ocean": "Container Lines",
+      "ports": "Black Sea Terminals"
+    }
   }
 }

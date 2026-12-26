@@ -36,7 +36,7 @@ export default async function DashboardPage({
   return (
     <div className="min-h-screen bg-zinc-50/70 text-zinc-900">
       <Navbar />
-      <main className="mx-auto max-w-7xl px-4 pt-28 pb-16 sm:px-6 lg:pt-32 lg:px-8">
+      <main className="mx-auto max-w-7xl px-4 pt-20 pb-10 sm:px-6 sm:pt-28 sm:pb-16 lg:px-8 lg:pt-32">
         <DashboardClient />
       </main>
     </div>

@@ -215,7 +215,7 @@ export function ImportCalculator() {
   return (
     <section
       id="calculator"
-      className="relative scroll-mt-16 border-y border-zinc-200 bg-zinc-50/80 py-20 sm:py-28"
+      className="relative scroll-mt-16 border-y border-zinc-200 bg-zinc-50/80 py-10 sm:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div
@@ -223,13 +223,13 @@ export function ImportCalculator() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.4 }}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="flex flex-col justify-between gap-4 border-b border-zinc-200 pb-8 md:flex-row md:items-end"
+          className="flex flex-col justify-between gap-2.5 border-b border-zinc-200 pb-4 sm:gap-4 sm:pb-8 md:flex-row md:items-end"
         >
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold tracking-[0.2em] text-[#dc2626] uppercase">
+            <p className="text-xs font-semibold tracking-[0.2em] text-[#DE000F] uppercase">
               {t("eyebrow")}
             </p>
-            <h2 className="mt-2.5 text-3xl font-semibold tracking-tight text-zinc-950 sm:text-4xl lg:text-5xl">
+            <h2 className="mt-2.5 text-3xl font-semibold tracking-tight text-[#0E1116] sm:text-4xl lg:text-5xl">
               {t("title")}
             </h2>
           </div>
@@ -243,13 +243,13 @@ export function ImportCalculator() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-10"
+          className="mt-5 sm:mt-10"
         >
           <SpotlightCard accent="silver">
             <div className="grid lg:grid-cols-12">
               {/* Controls */}
-              <div className="p-6 sm:p-10 lg:col-span-7">
-                <div className="grid gap-6 sm:grid-cols-2">
+              <div className="p-4 sm:p-10 lg:col-span-7">
+                <div className="grid gap-4 sm:grid-cols-2 sm:gap-6">
                   <div>
                     <label className="block text-xs font-medium tracking-wider text-zinc-500 uppercase">
                       {t("auctionLabel")}
@@ -370,7 +370,7 @@ export function ImportCalculator() {
                       step={250}
                       value={Math.min(60000, Math.max(1000, bid))}
                       onChange={(e) => setBid(Number(e.target.value))}
-                      className="mt-3.5 h-1.5 w-full cursor-pointer appearance-none rounded-lg bg-zinc-200 accent-[#dc2626]"
+                      className="mt-3.5 h-1.5 w-full cursor-pointer appearance-none rounded-lg bg-[#B5B5BF]/50 accent-[#DE000F]"
                       aria-label={t("bidLabel")}
                     />
                     <div className="mt-1.5 flex justify-between font-mono text-[11px] text-zinc-400 tabular-nums">
@@ -381,7 +381,7 @@ export function ImportCalculator() {
                   </div>
 
                   {/* Georgian Customs Block */}
-                  <div className="rounded-xl border border-zinc-200 bg-zinc-50/80 p-4 sm:col-span-2">
+                  <div className="rounded-xl border border-zinc-200 bg-zinc-50/80 p-3 sm:col-span-2 sm:p-4">
                     <label className="flex cursor-pointer items-center justify-between gap-3">
                       <span className="text-sm font-semibold text-zinc-950">
                         {t("includeCustomsLabel")}
@@ -390,12 +390,12 @@ export function ImportCalculator() {
                         type="checkbox"
                         checked={includeCustoms}
                         onChange={(e) => setIncludeCustoms(e.target.checked)}
-                        className="h-4 w-4 cursor-pointer accent-[#dc2626]"
+                        className="h-4 w-4 cursor-pointer accent-[#DE000F]"
                       />
                     </label>
 
                     {includeCustoms && (
-                      <div className="mt-4 grid gap-4 sm:grid-cols-3">
+                      <div className="mt-3 grid gap-3 sm:mt-4 sm:grid-cols-3 sm:gap-4">
                         <div>
                           <label
                             htmlFor="calc-year"
@@ -474,33 +474,33 @@ export function ImportCalculator() {
               </div>
 
               {/* Readout */}
-              <div className="flex flex-col justify-between border-t border-zinc-200 bg-zinc-50/70 p-6 sm:p-10 lg:col-span-5 lg:border-t-0 lg:border-l">
+              <div className="flex flex-col justify-between border-t border-zinc-200 bg-zinc-50/70 p-4 sm:p-10 lg:col-span-5 lg:border-t-0 lg:border-l">
                 <div>
-                  <div className="flex items-center justify-between border-b border-zinc-200 pb-4">
+                  <div className="flex items-center justify-between border-b border-zinc-200 pb-3 sm:pb-4">
                     <h3 className="text-xs font-semibold tracking-[0.14em] text-zinc-500 uppercase">
                       {t("breakdownTitle")}
                     </h3>
-                    <span className="font-mono text-[11px] font-semibold text-[#dc2626] uppercase">
+                    <span className="font-mono text-[11px] font-semibold text-[#054E9B] uppercase">
                       {auction} · {t(`ports.${port}`)}
                     </span>
                   </div>
 
                   {/* 4-segment proportional visual bar */}
-                  <div className="mt-5 flex h-2.5 w-full overflow-hidden rounded-full bg-zinc-200">
+                  <div className="mt-4 flex h-2.5 w-full overflow-hidden rounded-full bg-zinc-200 sm:mt-5">
                     <motion.div
                       animate={{ width: `${breakdown.bidPct}%` }}
                       transition={{ duration: 0.35, ease: "easeOut" }}
-                      className="h-full bg-zinc-900"
+                      className="h-full bg-[#0E1116]"
                     />
                     <motion.div
                       animate={{ width: `${breakdown.shipPct}%` }}
                       transition={{ duration: 0.35, ease: "easeOut" }}
-                      className="h-full bg-[#dc2626]"
+                      className="h-full bg-[#054E9B]"
                     />
                     <motion.div
                       animate={{ width: `${breakdown.feePct}%` }}
                       transition={{ duration: 0.35, ease: "easeOut" }}
-                      className="h-full bg-zinc-400"
+                      className="h-full bg-[#DE000F]"
                     />
                     {includeCustoms && (
                       <motion.div
@@ -511,49 +511,49 @@ export function ImportCalculator() {
                     )}
                   </div>
 
-                  <dl className="mt-5 space-y-2.5 text-sm">
+                  <dl className="mt-4 space-y-2 text-sm sm:mt-5 sm:space-y-2.5">
                     <div className="flex items-center justify-between">
                       <dt className="flex items-center gap-2 text-zinc-600">
-                        <span className="h-2 w-2 rounded-full bg-zinc-900" />
+                        <span className="h-2 w-2 rounded-full bg-[#0E1116]" />
                         {t("bidPrice")}
                       </dt>
-                      <dd className="font-mono font-medium text-zinc-950 tabular-nums">
+                      <dd className="font-mono font-medium text-[#0E1116] tabular-nums">
                         {formatUsd(breakdown.safeBid)}
                       </dd>
                     </div>
                     <div className="flex items-center justify-between">
                       <dt className="flex items-center gap-2 text-zinc-600">
-                        <span className="h-2 w-2 rounded-full bg-[#dc2626]" />
+                        <span className="h-2 w-2 rounded-full bg-[#054E9B]" />
                         {t("inlandTowing")}
                       </dt>
-                      <dd className="font-mono font-medium text-zinc-950 tabular-nums">
+                      <dd className="font-mono font-medium text-[#0E1116] tabular-nums">
                         {formatUsd(breakdown.inlandTowing)}
                       </dd>
                     </div>
                     <div className="flex items-center justify-between">
                       <dt className="flex items-center gap-2 text-zinc-600">
-                        <span className="h-2 w-2 rounded-full bg-[#dc2626]/60" />
+                        <span className="h-2 w-2 rounded-full bg-[#5F7187]" />
                         {t("oceanFreight")}
                       </dt>
-                      <dd className="font-mono font-medium text-zinc-950 tabular-nums">
+                      <dd className="font-mono font-medium text-[#0E1116] tabular-nums">
                         {formatUsd(breakdown.oceanFreight)}
                       </dd>
                     </div>
                     <div className="flex items-center justify-between">
                       <dt className="flex items-center gap-2 text-zinc-600">
-                        <span className="h-2 w-2 rounded-full bg-zinc-400" />
+                        <span className="h-2 w-2 rounded-full bg-[#DE000F]" />
                         {t("auctionFee")}
                       </dt>
-                      <dd className="font-mono font-medium text-zinc-950 tabular-nums">
+                      <dd className="font-mono font-medium text-[#0E1116] tabular-nums">
                         {formatUsd(breakdown.auctionFee)}
                       </dd>
                     </div>
                     <div className="flex items-center justify-between">
                       <dt className="flex items-center gap-2 text-zinc-600">
-                        <span className="h-2 w-2 rounded-full bg-zinc-300" />
+                        <span className="h-2 w-2 rounded-full bg-[#B5B5BF]" />
                         {t("serviceFee")}
                       </dt>
-                      <dd className="font-mono font-medium text-zinc-950 tabular-nums">
+                      <dd className="font-mono font-medium text-[#0E1116] tabular-nums">
                         {formatUsd(SERVICE_FEE)}
                       </dd>
                     </div>
@@ -597,7 +597,7 @@ export function ImportCalculator() {
                     </div>
                   )}
 
-                  <div className="mt-6 border-t border-zinc-200 pt-5">
+                  <div className="mt-4 border-t border-zinc-200 pt-4 sm:mt-6 sm:pt-5">
                     {includeCustoms && (
                       <div className="mb-2 flex items-center justify-between text-xs text-zinc-500">
                         <span>{t("portSubtotalLabel")}</span>
@@ -631,7 +631,7 @@ export function ImportCalculator() {
                 <button
                   type="button"
                   onClick={handleRequestExact}
-                  className="mt-7 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#dc2626] px-5 py-3.5 text-sm font-semibold text-white shadow-md shadow-red-600/20 transition hover:bg-[#b91c1c]"
+                  className="mt-4 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#DE000F] px-5 py-3.5 text-sm font-semibold text-[#FCFEFB] shadow-md shadow-[#310003]/20 transition hover:bg-[#CC040F] sm:mt-7"
                 >
                   {t("requestExactCta")}
                   <ArrowRight className="h-4 w-4" />

@@ -91,7 +91,7 @@ export function QuoteForm() {
 
   if (state.status === "success") {
     return (
-      <SpotlightCard accent="silver" className="p-8 sm:p-10">
+      <SpotlightCard accent="silver" className="p-5 sm:p-10">
         <CheckCircle2 className="h-9 w-9 text-emerald-600" />
         <p className="mt-4 text-base leading-relaxed text-zinc-900">
           {state.persisted ? t("successSaved") : t("successDemo")}
@@ -108,9 +108,9 @@ export function QuoteForm() {
   }
 
   return (
-    <SpotlightCard accent="crimson" className="p-6 sm:p-10">
+    <SpotlightCard accent="crimson" className="p-4 sm:p-10">
       <form onSubmit={handleSubmit} noValidate>
-        <div className="grid gap-6 sm:grid-cols-2">
+        <div className="grid gap-4 sm:grid-cols-2 sm:gap-6">
           <div>
             <label
               htmlFor="quote-name"
@@ -192,7 +192,7 @@ export function QuoteForm() {
         <button
           type="submit"
           disabled={state.status === "submitting"}
-          className="mt-7 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#dc2626] px-5 py-3.5 text-sm font-semibold text-white shadow-md shadow-red-600/20 transition hover:bg-[#b91c1c] disabled:cursor-not-allowed disabled:opacity-60"
+          className="mt-5 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#DE000F] px-5 py-3.5 text-sm font-semibold text-[#FCFEFB] shadow-md shadow-[#310003]/20 transition hover:bg-[#CC040F] disabled:cursor-not-allowed disabled:opacity-60 sm:mt-7"
         >
           {state.status === "submitting" ? (
             <>

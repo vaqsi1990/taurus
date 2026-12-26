@@ -18,9 +18,9 @@ export function FloatingContact() {
       <a
         href={`tel:+${COMPANY.phoneDigits}`}
         aria-label={t("callLabel")}
-        className="inline-flex h-12 items-center gap-2 rounded-full border border-zinc-200 bg-white/95 px-4 text-sm font-semibold text-zinc-900 shadow-lg shadow-zinc-900/10 backdrop-blur-md transition hover:border-zinc-400 hover:bg-white"
+        className="inline-flex h-12 items-center gap-2 rounded-full border border-[#B5B5BF]/60 bg-[#FCFEFB]/95 px-4 text-sm font-semibold text-[#0E1116] shadow-lg shadow-[#0E1116]/10 backdrop-blur-md transition hover:border-[#0E1116] hover:bg-white"
       >
-        <Phone className="h-4 w-4 text-[#dc2626]" />
+        <Phone className="h-4 w-4 text-[#DE000F]" />
         <span className="hidden sm:inline">{t("callLabel")}</span>
       </a>
       <a

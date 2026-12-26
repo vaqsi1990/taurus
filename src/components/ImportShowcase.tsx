@@ -107,20 +107,20 @@ export function ImportShowcase() {
   }
 
   return (
-    <section id="examples" className="scroll-mt-16 bg-white py-20 sm:py-24">
+    <section id="examples" className="scroll-mt-16 bg-white py-10 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.4 }}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="flex flex-col justify-between gap-4 border-b border-zinc-200 pb-8 md:flex-row md:items-end"
+          className="flex flex-col justify-between gap-2.5 border-b border-zinc-200 pb-4 sm:gap-4 sm:pb-8 md:flex-row md:items-end"
         >
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold tracking-[0.2em] text-[#dc2626] uppercase">
+            <p className="text-xs font-semibold tracking-[0.2em] text-[#DE000F] uppercase">
               {t("eyebrow")}
             </p>
-            <h2 className="mt-2.5 text-3xl font-semibold tracking-tight text-zinc-950 sm:text-4xl lg:text-5xl">
+            <h2 className="mt-2.5 text-3xl font-semibold tracking-tight text-[#0E1116] sm:text-4xl lg:text-5xl">
               {t("title")}
             </h2>
           </div>
@@ -129,7 +129,7 @@ export function ImportShowcase() {
           </p>
         </motion.div>
 
-        <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:items-stretch">
+        <div className="mt-5 grid gap-4 sm:mt-10 sm:gap-8 lg:grid-cols-12 lg:items-stretch">
           {/* Left: Large Photo Stage with Real Savings Comparison */}
           <div className="flex flex-col overflow-hidden rounded-3xl border border-zinc-200 bg-zinc-50/70 shadow-[0_18px_50px_-24px_rgba(15,23,42,0.16)] lg:col-span-7">
             <div className="relative aspect-[16/10] w-full overflow-hidden bg-zinc-200">
@@ -153,10 +153,18 @@ export function ImportShowcase() {
               </AnimatePresence>
 
               <div className="pointer-events-none absolute top-4 left-4 flex items-center gap-2">
-                <span className="rounded-lg border border-zinc-200/80 bg-white/95 px-3 py-1 text-[11px] font-bold tracking-wider text-zinc-950 uppercase shadow-sm backdrop-blur-md">
+                <span
+                  className={`rounded-lg px-3 py-1 text-[11px] font-bold tracking-wider text-[#FCFEFB] uppercase shadow-sm ${
+                    activeCar.auction === "copart"
+                      ? "bg-[#054E9B]"
+                      : activeCar.auction === "iaai"
+                        ? "bg-[#DE000F]"
+                        : "bg-[#25262B]"
+                  }`}
+                >
                   {activeCar.auction}
                 </span>
-                <span className="rounded-lg border border-zinc-200/80 bg-white/95 px-3 py-1 font-mono text-[11px] font-medium text-zinc-700 shadow-sm backdrop-blur-md">
+                <span className="rounded-lg border border-zinc-200/80 bg-[#FCFEFB]/95 px-3 py-1 font-mono text-[11px] font-medium text-[#0E1116] shadow-sm backdrop-blur-md">
                   {t("lotPrefix")} #{activeCar.lot}
                 </span>
               </div>
@@ -167,7 +175,7 @@ export function ImportShowcase() {
               </div>
             </div>
 
-            <div className="flex flex-1 flex-col justify-between gap-6 p-6 sm:p-8">
+            <div className="flex flex-1 flex-col justify-between gap-4 p-4 sm:gap-6 sm:p-8">
               <div>
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <h3 className="text-2xl font-semibold tracking-tight text-zinc-950">
@@ -185,8 +193,8 @@ export function ImportShowcase() {
                 </p>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-5 border-t border-zinc-200 pt-5">
-                <div className="grid grid-cols-3 gap-5 sm:gap-7">
+              <div className="flex flex-wrap items-center justify-between gap-3.5 border-t border-zinc-200 pt-4 sm:gap-5 sm:pt-5">
+                <div className="grid grid-cols-3 gap-3 sm:gap-7">
                   <div>
                     <p className="text-[10px] font-medium tracking-wide text-zinc-500 uppercase">
                       {t("auctionBidLabel")}
@@ -216,7 +224,7 @@ export function ImportShowcase() {
                 <button
                   type="button"
                   onClick={() => handleLoadInCalculator(activeCar)}
-                  className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#dc2626] px-5 py-3 text-xs font-semibold tracking-wider text-white uppercase shadow-md shadow-red-600/20 transition hover:bg-[#b91c1c]"
+                  className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#DE000F] px-5 py-3 text-xs font-semibold tracking-wider text-[#FCFEFB] uppercase shadow-md shadow-[#310003]/20 transition hover:bg-[#CC040F]"
                 >
                   {t("loadInCalcCta")}
                   <ArrowUpRight className="h-4 w-4" />
@@ -236,23 +244,20 @@ export function ImportShowcase() {
                   type="button"
                   onClick={() => setActiveKey(car.key)}
                   aria-pressed={isActive}
-                  className={`relative flex cursor-pointer items-center gap-4 overflow-hidden rounded-2xl border p-3.5 text-left transition ${
+                  className={`relative flex cursor-pointer items-center gap-3 overflow-hidden rounded-2xl border p-2.5 text-left transition sm:gap-4 sm:p-3.5 ${
                     isActive
                       ? "border-zinc-300 bg-white shadow-[0_14px_35px_-16px_rgba(15,23,42,0.16)]"
                       : "border-zinc-200/80 bg-zinc-50/60 hover:border-zinc-300 hover:bg-white"
                   }`}
                 >
-                  {isActive && (
-                    <motion.div
-                      layoutId="active-car-bar"
-                      transition={{
-                        type: "spring",
-                        stiffness: 380,
-                        damping: 32,
-                      }}
-                      className="absolute inset-y-0 left-0 w-1 bg-[#dc2626]"
-                    />
-                  )}
+                  <span
+                    aria-hidden="true"
+                    className={`absolute inset-y-0 left-0 w-1 bg-[#DE000F] transition-all duration-300 ease-out ${
+                      isActive
+                        ? "scale-y-100 opacity-100"
+                        : "scale-y-50 opacity-0"
+                    }`}
+                  />
 
                   <div className="relative h-20 w-28 shrink-0 overflow-hidden rounded-xl bg-zinc-200">
                     <Image
@@ -266,7 +271,15 @@ export function ImportShowcase() {
 
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-[10px] font-bold tracking-wider text-[#dc2626] uppercase">
+                      <span
+                        className={`text-[10px] font-bold tracking-wider uppercase ${
+                          car.auction === "copart"
+                            ? "text-[#054E9B]"
+                            : car.auction === "iaai"
+                              ? "text-[#DE000F]"
+                              : "text-[#25262B]"
+                        }`}
+                      >
                         {car.auction} · {car.year}
                       </span>
                       <span className="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[10px] font-bold text-emerald-700">
@@ -291,7 +304,7 @@ export function ImportShowcase() {
 
             <a
               href="#contact"
-              className="group mt-auto flex items-center justify-between gap-4 rounded-2xl border border-dashed border-zinc-300 bg-zinc-50/70 p-5 transition hover:border-[#dc2626]/50 hover:bg-red-50/40"
+              className="group mt-auto flex items-center justify-between gap-3 rounded-2xl border border-dashed border-zinc-300 bg-zinc-50/70 p-3.5 transition hover:border-[#dc2626]/50 hover:bg-red-50/40 sm:gap-4 sm:p-5"
             >
               <div>
                 <p className="text-sm font-semibold text-zinc-950">

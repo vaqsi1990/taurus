@@ -119,41 +119,41 @@ export function HeroStage() {
       {/* Big Full-Bleed Photorealistic Hero */}
       <div
         ref={heroRef}
-        className="relative mt-16 flex min-h-[78vh] w-full flex-col justify-end overflow-hidden bg-[#0b1220] sm:min-h-[82vh] lg:mt-20 lg:min-h-[84vh]"
+        className="relative flex min-h-0 w-full flex-col justify-start overflow-hidden bg-[#0E1116] sm:min-h-[90vh] sm:justify-end lg:min-h-[92vh]"
       >
         <motion.div
           style={{ scale: imgScale, y: imgY }}
           className="absolute inset-0 will-change-transform"
         >
           <Image
-            src="/images/hero-studio.jpg"
+            src="/images/hero-banner.jpg"
             alt={t("bannerAlt")}
             fill
             priority
             sizes="100vw"
-            className="object-cover object-right sm:object-center"
+            className="object-cover object-center"
           />
         </motion.div>
 
-        {/* Clean left/bottom editorial scrim keeping right-side cars vivid */}
+        {/* Banner-matched obsidian + subtle crimson shadow scrim keeping bull & logos vivid */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#070b14]/88 via-[#070b14]/50 via-48% to-transparent"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0E1116]/90 via-[#0E1116]/42 via-38% to-[#0E1116]/15"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070b14]/80 via-[#070b14]/20 via-35% to-transparent"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0E1116]/65 via-[#0E1116]/20 to-transparent"
         />
 
         {/* Text on Left Negative Space */}
-        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pt-32 pb-24 sm:px-6 sm:pb-28 lg:px-8">
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pt-[76px] pb-14 sm:px-6 sm:pt-32 sm:pb-28 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-            className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-semibold tracking-[0.14em] text-white uppercase backdrop-blur-md"
+            className="inline-flex items-center gap-2 rounded-full border border-[#FCFEFB]/20 bg-[#0E1116]/55 px-3.5 py-1.5 text-xs font-semibold tracking-[0.14em] text-[#FCFEFB] uppercase backdrop-blur-md"
           >
-            <span className="h-2 w-2 rounded-full bg-[#dc2626]" />
+            <span className="h-2 w-2 rounded-full bg-[#DE000F] shadow-[0_0_8px_#DE000F]" />
             {t("eyebrow")}
           </motion.div>
 
@@ -165,7 +165,7 @@ export function HeroStage() {
               delay: 0.08,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="mt-5 max-w-3xl text-2xl font-bold tracking-tight text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.45)] sm:text-3xl lg:text-[40px] lg:leading-[1.12]"
+            className="mt-3 max-w-3xl text-2xl font-bold tracking-tight text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.45)] sm:mt-5 sm:text-3xl lg:text-[40px] lg:leading-[1.12]"
           >
             {t("title")}
           </motion.h1>
@@ -178,7 +178,7 @@ export function HeroStage() {
               delay: 0.16,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="mt-4 max-w-xl text-base leading-relaxed text-zinc-200/95 sm:text-lg"
+            className="mt-3 max-w-xl text-base leading-relaxed text-zinc-200/95 sm:mt-4 sm:text-lg"
           >
             {t("subtitle")}
           </motion.p>
@@ -191,12 +191,12 @@ export function HeroStage() {
               delay: 0.24,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="mt-8 flex flex-wrap items-center gap-3"
+            className="mt-5 flex flex-wrap items-center gap-3 sm:mt-8"
           >
             <button
               type="button"
               onClick={() => scrollToTarget("#calculator")}
-              className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#dc2626] px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-red-950/40 transition hover:bg-[#b91c1c]"
+              className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#DE000F] px-6 py-3.5 text-sm font-semibold text-[#FCFEFB] shadow-lg shadow-[#310003]/60 transition hover:bg-[#CC040F]"
             >
               {t("primaryCta")}
               <ArrowRight className="h-4 w-4" />
@@ -213,7 +213,7 @@ export function HeroStage() {
       </div>
 
       {/* Overlapping Floating White 2-Tab Dock (Quote + Live VIN Tracking) */}
-      <div className="relative z-20 mx-auto -mt-12 max-w-5xl px-4 pb-10 sm:px-6">
+      <div className="relative z-20 mx-auto -mt-8 max-w-5xl px-4 pb-6 sm:-mt-12 sm:px-6 sm:pb-10">
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
@@ -231,7 +231,7 @@ export function HeroStage() {
                   : "text-zinc-500 hover:text-zinc-800"
               }`}
             >
-              <Search className="h-4 w-4 text-[#dc2626]" />
+              <Search className="h-4 w-4 text-[#DE000F]" />
               {t("tabs.quote")}
             </button>
             <button
@@ -243,7 +243,7 @@ export function HeroStage() {
                   : "text-zinc-500 hover:text-zinc-800"
               }`}
             >
-              <PackageSearch className="h-4 w-4 text-[#dc2626]" />
+              <PackageSearch className="h-4 w-4 text-[#054E9B]" />
               {t("tabs.track")}
             </button>
           </div>
@@ -319,7 +319,7 @@ export function HeroStage() {
                 <div className="pt-1 md:col-span-3 md:pt-0 md:pl-2">
                   <button
                     type="submit"
-                    className="inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#dc2626] px-5 text-sm font-semibold text-white transition hover:bg-[#b91c1c]"
+                    className="inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#DE000F] px-5 text-sm font-semibold text-[#FCFEFB] transition hover:bg-[#CC040F]"
                   >
                     {t("searchCta")}
                     <ArrowRight className="h-4 w-4" />
@@ -353,7 +353,7 @@ export function HeroStage() {
                   <button
                     type="submit"
                     disabled={trackState.status === "loading"}
-                    className="inline-flex h-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl bg-zinc-950 px-6 text-sm font-semibold text-white transition hover:bg-zinc-800 disabled:opacity-60"
+                    className="inline-flex h-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#054E9B] px-6 text-sm font-semibold text-[#FCFEFB] transition hover:bg-[#043e7b] disabled:opacity-60"
                   >
                     {trackState.status === "loading" ? (
                       <>

@@ -11,10 +11,10 @@ export function ScrollTelemetry() {
   });
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[2.5px] bg-zinc-200/60">
+    <div className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[3px] bg-[#0E1116]/10">
       <motion.div
         style={{ scaleX: smoothProgress, transformOrigin: "0% 50%" }}
-        className="h-full w-full bg-gradient-to-r from-[#dc2626] via-red-500 to-rose-400"
+        className="h-full w-full bg-gradient-to-r from-[#DE000F] via-[#CC040F] to-[#054E9B]"
       />
     </div>
   );

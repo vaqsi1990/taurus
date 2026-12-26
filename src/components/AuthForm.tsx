@@ -213,7 +213,7 @@ export function AuthForm({ mode }: { mode: "sign-in" | "register" }) {
               {t("haveAccountPrompt")}{" "}
               <Link
                 href="/sign-in"
-                className="font-semibold text-[#dc2626] hover:underline"
+                className="font-semibold text-[#DE000F] hover:underline"
               >
                 {t("signInLink")}
               </Link>
@@ -387,7 +387,7 @@ export function AuthForm({ mode }: { mode: "sign-in" | "register" }) {
               <button
                 type="submit"
                 disabled={submitting}
-                className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#dc2626] px-5 py-3.5 text-sm font-semibold text-white shadow-md shadow-red-600/20 transition hover:bg-[#b91c1c] disabled:cursor-not-allowed disabled:opacity-60"
+                className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#DE000F] px-5 py-3.5 text-sm font-semibold text-[#FCFEFB] shadow-md shadow-[#310003]/20 transition hover:bg-[#CC040F] disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {submitting ? (
                   <>
@@ -409,7 +409,7 @@ export function AuthForm({ mode }: { mode: "sign-in" | "register" }) {
                   {t("haveAccountPrompt")}{" "}
                   <Link
                     href="/sign-in"
-                    className="font-semibold text-[#dc2626] hover:underline"
+                    className="font-semibold text-[#DE000F] hover:underline"
                   >
                     {t("signInLink")}
                   </Link>
@@ -419,7 +419,7 @@ export function AuthForm({ mode }: { mode: "sign-in" | "register" }) {
                   {t("noAccountPrompt")}{" "}
                   <Link
                     href="/register"
-                    className="font-semibold text-[#dc2626] hover:underline"
+                    className="font-semibold text-[#DE000F] hover:underline"
                   >
                     {t("createAccountLink")}
                   </Link>

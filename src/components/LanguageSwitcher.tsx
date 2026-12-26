@@ -104,6 +104,7 @@ export function LanguageSwitcher({
       <AnimatePresence>
         {open && (
           <motion.ul
+            key="language-listbox"
             role="listbox"
             aria-label="Languages"
             initial={{ opacity: 0, scale: 0.96, y: direction === "up" ? 6 : -6 }}

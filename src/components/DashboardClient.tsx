@@ -97,7 +97,7 @@ export function DashboardClient() {
   if (loading) {
     return (
       <div className="flex min-h-[420px] items-center justify-center">
-        <Loader2 className="h-7 w-7 animate-spin text-[#dc2626]" />
+        <Loader2 className="h-7 w-7 animate-spin text-[#DE000F]" />
       </div>
     );
   }
@@ -105,14 +105,14 @@ export function DashboardClient() {
   if (!user) {
     return (
       <div className="mx-auto max-w-md rounded-3xl border border-zinc-200 bg-white p-10 text-center shadow-sm">
-        <UserCheck className="mx-auto h-10 w-10 text-[#dc2626]" />
+        <UserCheck className="mx-auto h-10 w-10 text-[#DE000F]" />
         <p className="mt-4 text-base font-medium text-zinc-900">
           {t("signInRequired")}
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <Link
             href="/sign-in"
-            className="rounded-xl bg-[#dc2626] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#b91c1c]"
+            className="rounded-xl bg-[#DE000F] px-6 py-3 text-sm font-semibold text-[#FCFEFB] transition hover:bg-[#CC040F]"
           >
             {t("goSignIn")}
           </Link>
@@ -155,7 +155,7 @@ export function DashboardClient() {
               href="/#calculator"
               className="inline-flex items-center gap-2 rounded-xl border border-zinc-300 bg-white px-4 py-2.5 text-sm font-semibold text-zinc-900 transition hover:border-zinc-950"
             >
-              <Calculator className="h-4 w-4 text-[#dc2626]" />
+              <Calculator className="h-4 w-4 text-[#054E9B]" />
               {t("openCalcCta")}
             </Link>
             <a
@@ -175,7 +175,7 @@ export function DashboardClient() {
         {/* Active Shipments */}
         <section className="rounded-3xl border border-zinc-200 bg-white p-6 shadow-sm sm:p-8 lg:col-span-7">
           <div className="flex items-center gap-2.5 border-b border-zinc-200 pb-4">
-            <Ship className="h-5 w-5 text-[#dc2626]" />
+            <Ship className="h-5 w-5 text-[#054E9B]" />
             <h2 className="text-lg font-bold text-zinc-950">
               {t("activeShipmentsTitle")}
             </h2>
@@ -253,7 +253,7 @@ export function DashboardClient() {
         <section className="flex flex-col rounded-3xl border border-zinc-200 bg-white p-6 shadow-sm sm:p-8 lg:col-span-5">
           <div className="flex items-center justify-between gap-2 border-b border-zinc-200 pb-4">
             <div className="flex items-center gap-2.5">
-              <Package className="h-5 w-5 text-[#dc2626]" />
+              <Package className="h-5 w-5 text-[#DE000F]" />
               <h2 className="text-lg font-bold text-zinc-950">
                 {t("recentInquiriesTitle")}
               </h2>
@@ -267,7 +267,7 @@ export function DashboardClient() {
               </p>
               <Link
                 href="/#contact"
-                className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#dc2626] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#b91c1c]"
+                className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#DE000F] px-5 py-2.5 text-sm font-semibold text-[#FCFEFB] transition hover:bg-[#CC040F]"
               >
                 {t("newQuoteCta")}
                 <ArrowRight className="h-4 w-4" />
@@ -295,7 +295,7 @@ export function DashboardClient() {
               ))}
               <Link
                 href="/#contact"
-                className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#dc2626] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#b91c1c]"
+                className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#DE000F] px-5 py-3 text-sm font-semibold text-[#FCFEFB] transition hover:bg-[#CC040F]"
               >
                 {t("newQuoteCta")}
                 <ArrowRight className="h-4 w-4" />

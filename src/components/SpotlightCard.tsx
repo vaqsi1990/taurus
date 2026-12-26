@@ -23,16 +23,16 @@ export function SpotlightCard({
 
   const glowColor =
     accent === "cobalt"
-      ? "rgba(37, 99, 235, 0.08)"
+      ? "rgba(5, 78, 155, 0.09)"
       : accent === "silver"
-        ? "rgba(15, 23, 42, 0.045)"
-        : "rgba(220, 38, 38, 0.075)";
+        ? "rgba(181, 181, 191, 0.16)"
+        : "rgba(222, 0, 15, 0.08)";
 
   return (
     <div
       ref={cardRef}
       onMouseMove={handleMouseMove}
-      className={`group/spot relative overflow-hidden rounded-2xl border border-zinc-200/90 bg-white shadow-[0_10px_35px_-15px_rgba(15,23,42,0.08)] transition-all duration-300 hover:border-zinc-300 hover:shadow-[0_16px_45px_-18px_rgba(15,23,42,0.14)] ${className}`}
+      className={`group/spot relative overflow-hidden rounded-2xl border border-[#B5B5BF]/45 bg-white shadow-[0_10px_35px_-15px_rgba(14,17,22,0.09)] transition-all duration-300 hover:border-[#5F7187]/60 hover:shadow-[0_16px_45px_-18px_rgba(14,17,22,0.16)] ${className}`}
     >
       <div
         aria-hidden="true"

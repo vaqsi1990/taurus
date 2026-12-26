@@ -1,21 +1,37 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #0f172a;
-  --accent-crimson: #dc2626;
+  --brand-red: #DE000F;
+  --brand-red-dark: #CC040F;
+  --brand-red-glow: #310003;
+  --brand-blue: #054E9B;
+  --brand-steel: #5F7187;
+  --surface-obsidian: #0E1116;
+  --surface-charcoal: #25262B;
+  --surface-asphalt: #2B2122;
+  --metallic-silver: #B5B5BF;
+  --horn-white: #FCFEFB;
+  --background: #FCFEFB;
+  --foreground: #0E1116;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-brand-red: #DE000F;
+  --color-brand-red-dark: #CC040F;
+  --color-brand-blue: #054E9B;
+  --color-brand-steel: #5F7187;
+  --color-obsidian: #0E1116;
+  --color-charcoal: #25262B;
+  --color-silver: #B5B5BF;
   --font-sans: var(--font-inter), var(--font-noto-georgian), sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 html {
-  background: #ffffff;
-  color: #0f172a;
+  background: #FCFEFB;
+  color: #0E1116;
 }
 
 html.lenis,
@@ -28,35 +44,35 @@ html.lenis body {
 }
 
 body {
-  background: #ffffff;
-  color: #0f172a;
+  background: #FCFEFB;
+  color: #0E1116;
   font-family: var(--font-sans);
 }
 
-/* Clean light scrollbar */
+/* Branded scrollbar */
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #f4f4f5;
+  background: #0E1116;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #d4d4d8;
+  background: #5F7187;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #dc2626;
+  background: #DE000F;
 }
 
 /* Subtle architectural light grid */
 .light-grid {
   background-image:
-    linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+    linear-gradient(to right, rgba(14, 17, 22, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(14, 17, 22, 0.04) 1px, transparent 1px);
   background-size: 56px 56px;
 }
 

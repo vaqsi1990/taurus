@@ -21,27 +21,28 @@ export function FaqAccordion() {
               type="button"
               onClick={() => setOpenKey(isOpen ? null : key)}
               aria-expanded={isOpen}
-              className="flex w-full cursor-pointer items-center justify-between gap-6 py-6 text-left transition hover:text-zinc-950"
+              className="flex w-full cursor-pointer items-center justify-between gap-4 py-4 text-left transition hover:text-zinc-950 sm:gap-6 sm:py-6"
             >
               <span className="text-base font-medium text-zinc-900">
                 {t(`${key}.question`)}
               </span>
               {isOpen ? (
-                <Minus className="h-4 w-4 shrink-0 text-[#dc2626]" />
+                <Minus className="h-4 w-4 shrink-0 text-[#DE000F]" />
               ) : (
-                <Plus className="h-4 w-4 shrink-0 text-zinc-400" />
+                <Plus className="h-4 w-4 shrink-0 text-[#5F7187]" />
               )}
             </button>
             <AnimatePresence initial={false}>
               {isOpen && (
                 <motion.div
+                  key={`faq-answer-${key}`}
                   initial={{ height: 0, opacity: 0 }}
                   animate={{ height: "auto", opacity: 1 }}
                   exit={{ height: 0, opacity: 0 }}
                   transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                   className="overflow-hidden"
                 >
-                  <div className="max-w-2xl pb-6 text-sm leading-relaxed text-zinc-600">
+                  <div className="max-w-2xl pb-4 text-sm leading-relaxed text-zinc-600 sm:pb-6">
                     {t(`${key}.answer`)}
                   </div>
                 </motion.div>
