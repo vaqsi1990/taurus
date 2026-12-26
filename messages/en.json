@@ -1,0 +1,384 @@
+{
+  "Metadata": {
+    "title": "Taurus Auto — US Car Import to Georgia | Copart, IAAI & Manheim",
+    "description": "Vehicle selection, purchase, and shipping from leading US auto auctions — Copart, IAAI, and Manheim — to Poti and Batumi ports with Georgian customs calculator."
+  },
+  "Nav": {
+    "brand": "TAURUS AUTO",
+    "brandSub": "US Import",
+    "examples": "Examples",
+    "calculator": "Calculator",
+    "process": "Process",
+    "auctions": "Auctions",
+    "reviews": "Reviews",
+    "faq": "FAQ",
+    "contact": "Contact",
+    "cta": "Get a Quote",
+    "signIn": "Sign In",
+    "register": "Register",
+    "signOut": "Sign Out"
+  },
+  "Hero": {
+    "eyebrow": "Licensed Dealer · Copart, IAAI & Manheim",
+    "title": "Import your car from the USA with full clarity",
+    "subtitle": "Vehicle sourcing, Carfax verification, and shipping from Copart, IAAI, and Manheim directly to Poti or Batumi — complete with Georgian customs estimates.",
+    "primaryCta": "Calculate Cost & Customs",
+    "secondaryCta": "Consultation",
+    "whatsappCta": "WhatsApp",
+    "bannerAlt": "Taurus Auto — US car import to Georgia maritime terminal",
+    "liveBadge": "Poti · Batumi",
+    "scrollCue": "Scroll to explore",
+    "searchPlaceholder": "e.g. Toyota Camry 2022 or Copart lot #...",
+    "searchCta": "Get Quote",
+    "trustCard": "Carfax Verified · Port Photo Report",
+    "tabs": {
+      "quote": "Find Car / Quote",
+      "track": "Track VIN / Container"
+    },
+    "trackPlaceholder": "Enter VIN or container number...",
+    "trackCta": "Track",
+    "trackDemoLabel": "Try demo:",
+    "trackNotFound": "Shipment not found. Try a demo code or message us on WhatsApp.",
+    "trackLoading": "Checking...",
+    "trackEta": "Est. Arrival",
+    "trackContainer": "Container",
+    "trackRoute": "Route",
+    "trackStages": {
+      "s0": "Auction Won",
+      "s1": "US Export Port",
+      "s2": "Ocean Transit",
+      "s3": "Arrived in Port"
+    },
+    "stats": {
+      "deliveredValue": "4,800+",
+      "deliveredLabel": "Cars delivered",
+      "daysValue": "35–45",
+      "daysLabel": "Avg. shipping days",
+      "auctionsValue": "Copart · IAAI · Manheim",
+      "auctionsLabel": "Licensed dealer",
+      "portsValue": "Poti · Batumi",
+      "portsLabel": "Delivery ports"
+    }
+  },
+  "Showcase": {
+    "eyebrow": "Real savings",
+    "title": "Auction price vs. Tbilisi market value",
+    "subtitle": "Compare typical landed costs at Poti port against local dealer prices and see how much you actually save.",
+    "auctionBidLabel": "Auction bid",
+    "deliveredLabel": "Est. to Poti",
+    "marketPriceLabel": "Tbilisi market",
+    "savingsLabel": "You save",
+    "loadInCalcCta": "Calculate similar",
+    "lotPrefix": "Lot",
+    "scrollHint": "Scroll to glide",
+    "customCardTitle": "Looking for something specific?",
+    "customCardDesc": "Send us your desired make, year, or any Copart/IAAI lot link and we will source and verify the best match.",
+    "customCardCta": "Request custom search",
+    "cars": {
+      "lexus": {
+        "name": "2021 Lexus ES 350",
+        "specs": "3.5L V6 · 41,200 mi · Run & Drive",
+        "hub": "New York / NJ",
+        "note": "Minor rear bumper damage, clean Carfax history."
+      },
+      "mercedes": {
+        "name": "2020 Mercedes-Benz GLC 300",
+        "specs": "2.0L Turbo 4MATIC · 38,500 mi",
+        "hub": "Savannah, GA",
+        "note": "Verified service records, single US owner."
+      },
+      "camry": {
+        "name": "2022 Toyota Camry SE",
+        "specs": "2.5L Hybrid · 29,400 mi · Run & Drive",
+        "hub": "Miami, FL",
+        "note": "Efficient sedan delivered in 39 days via container."
+      }
+    }
+  },
+  "Calculator": {
+    "eyebrow": "Full landed budget",
+    "title": "Shipping & Georgian Customs Calculator",
+    "subtitle": "Pick the auction, US departure hub, year, engine, and fuel type to estimate total cost up to port or cleared in Georgia.",
+    "auctionLabel": "Auction",
+    "locationLabel": "US Departure Hub",
+    "vehicleTypeLabel": "Vehicle Type",
+    "portLabel": "Destination Port",
+    "bidLabel": "Winning Auction Bid (USD)",
+    "includeCustomsLabel": "Include Georgian Customs (განბაჟება)",
+    "yearLabel": "Model Year",
+    "engineLabel": "Engine Size",
+    "fuelLabel": "Fuel Type",
+    "fuels": {
+      "petrol": "Petrol / Diesel",
+      "hybrid": "Hybrid",
+      "electric": "Electric (EV)"
+    },
+    "types": {
+      "sedan": "Sedan / Hatchback",
+      "suv": "SUV / Crossover",
+      "pickup": "Pickup / Van"
+    },
+    "ports": {
+      "poti": "Poti",
+      "batumi": "Batumi"
+    },
+    "locations": {
+      "nj": "New York / NJ",
+      "md": "Baltimore, MD",
+      "ga": "Savannah, GA",
+      "jax": "Jacksonville, FL",
+      "fl": "Miami, FL",
+      "tx": "Houston, TX",
+      "dal": "Dallas, TX",
+      "il": "Chicago, IL",
+      "mi": "Detroit, MI",
+      "ca": "Los Angeles, CA",
+      "sac": "Sacramento, CA",
+      "wa": "Seattle, WA"
+    },
+    "breakdownTitle": "Cost Breakdown",
+    "bidPrice": "Winning bid price",
+    "auctionFee": "Auction fee",
+    "inlandTowing": "US inland towing",
+    "oceanFreight": "Ocean container freight",
+    "serviceFee": "Import service fee",
+    "portSubtotalLabel": "Subtotal to port",
+    "customsExciseLabel": "Excise tax",
+    "customsDutyLabel": "Import duty",
+    "customsFeesLabel": "Clearance & plates",
+    "customsTotalLabel": "Est. Georgian customs",
+    "totalLabel": "Estimated total to port",
+    "turnkeyTotalLabel": "Turnkey total in Georgia",
+    "evExemptNote": "0 ₾ excise — Left-hand-drive EV",
+    "gelRateNote": "Converted at indicative rate: $1 = 2.72 ₾",
+    "disclaimer": "Estimate reflects current Georgian customs tariffs for left-hand-drive passenger vehicles. Exact fees depend on final lot, yard, and official exchange rate.",
+    "requestExactCta": "Request Exact Quote"
+  },
+  "Process": {
+    "eyebrow": "How it works",
+    "title": "4 clear steps from auction to your keys",
+    "subtitle": "We handle bidding, logistics, and paperwork while you receive photo updates at every milestone.",
+    "steps": {
+      "step1": {
+        "num": "01",
+        "title": "Selection & History Check",
+        "description": "We shortlist vehicles matching your budget on Copart and IAAI and verify Carfax and AutoCheck history."
+      },
+      "step2": {
+        "num": "02",
+        "title": "Live Auction Bidding",
+        "description": "We agree on your max bid upfront and participate directly through our licensed dealer account."
+      },
+      "step3": {
+        "num": "03",
+        "title": "Towing & Container Loading",
+        "description": "We transport the vehicle to the export port, take detailed inspection photos, and load the container."
+      },
+      "step4": {
+        "num": "04",
+        "title": "Port Arrival & Handover",
+        "description": "We prepare release documents in Poti or Batumi and assist you through smooth customs handover."
+      }
+    }
+  },
+  "Trust": {
+    "eyebrow": "Official access",
+    "title": "Direct bidding on America's largest auto auctions",
+    "subtitle": "No middlemen, lower dealer fees, and documented verification at every transfer point.",
+    "copartTitle": "Copart",
+    "copartDesc": "175,000+ daily vehicles across North America.",
+    "iaaiTitle": "IAAI",
+    "iaaiDesc": "Insurance-verified inventory with detailed photos.",
+    "features": {
+      "f1": {
+        "title": "Carfax & AutoCheck",
+        "description": "Full mileage and incident history checks."
+      },
+      "f2": {
+        "title": "Port Photo Inspection",
+        "description": "25+ photos prior to container sealing."
+      },
+      "f3": {
+        "title": "24/7 Tracking",
+        "description": "Follow vessel route and ETA online."
+      },
+      "f4": {
+        "title": "Official Contract",
+        "description": "Transparent bank-invoiced payments."
+      }
+    }
+  },
+  "DealerProgram": {
+    "eyebrow": "Partner Program & Transparent Logistics",
+    "title": "Become a Taurus Auto partner dealer",
+    "subtitle": "Direct access to Copart, IAAI, and Manheim auctions with clear container math, preferred volume tariffs, and zero hidden port charges.",
+    "cta": "Join as a Dealer",
+    "pillars": {
+      "consolidation": {
+        "title": "Container Consolidation",
+        "desc": "Vehicle count, dimensions, and placement inside the container determine the exact shared freight cost per car."
+      },
+      "freight": {
+        "title": "Sea Freight Tariffs",
+        "desc": "Ocean rates depend on the departure port, route, and shipping line tariffs — always quoted upfront before bidding."
+      },
+      "insurance": {
+        "title": "Insurance & Port Fees",
+        "desc": "Complete breakdown covering transit insurance, THC fee, and fixed receiving-port charges with no surprises."
+      },
+      "ev": {
+        "title": "Electric Vehicle Advantage",
+        "desc": "11–15₾ average charging cost, 350–400 km range, and 0₾ Georgian excise tax on left-hand-drive EVs."
+      }
+    }
+  },
+  "Reviews": {
+    "eyebrow": "Client deliveries",
+    "title": "Verified imports & real savings",
+    "ratingSummary": "4.9 / 5.0 · 340+ verified client reviews",
+    "items": {
+      "r1": {
+        "name": "Giorgi M.",
+        "city": "Tbilisi",
+        "car": "2021 Lexus ES 350",
+        "saved": "$5,500",
+        "days": "38 days",
+        "quote": "Received yard photos and container tracking at every step. Final landed price matched the calculator estimate almost to the dollar."
+      },
+      "r2": {
+        "name": "Davit K.",
+        "city": "Batumi",
+        "car": "2020 Toyota RAV4 Hybrid",
+        "saved": "$4,200",
+        "days": "41 days",
+        "quote": "They advised me to skip two risky lots after pulling Carfax reports until we won a clean hybrid. That honesty is why I came back."
+      },
+      "r3": {
+        "name": "Levan B.",
+        "city": "Kutaisi",
+        "car": "2022 Mercedes-Benz GLC 300",
+        "saved": "$6,100",
+        "days": "43 days",
+        "quote": "They handled release paperwork and customs clearance smoothly in Poti. Zero surprises and clear bank invoices throughout."
+      }
+    }
+  },
+  "Quote": {
+    "eyebrow": "Get started",
+    "title": "Request an exact calculation",
+    "subtitle": "Send us your desired model, budget, or a Copart/IAAI lot link. Our manager will respond within 15 minutes.",
+    "officeLabel": "Office",
+    "officeValue": "71a Vazha-Pshavela Ave, Tbilisi 0186",
+    "phoneLabel": "Phone / WhatsApp",
+    "emailLabel": "Email",
+    "hoursLabel": "Working Hours",
+    "hoursValue": "Mon–Sat, 10:00 – 19:00",
+    "whatsappButton": "Message on WhatsApp",
+    "callButton": "Call Directly",
+    "facebookButton": "Facebook Page",
+    "form": {
+      "nameLabel": "Name",
+      "namePlaceholder": "Your full name",
+      "phoneLabel": "Phone / WhatsApp",
+      "phonePlaceholder": "+995 5XX XX XX XX",
+      "carLabel": "Car, year, or auction lot link",
+      "carPlaceholder": "e.g. Toyota Camry 2021 or Copart lot #",
+      "budgetLabel": "Target budget (optional)",
+      "budgetPlaceholder": "e.g. $12,000",
+      "submit": "Send Request",
+      "submitting": "Sending...",
+      "successSaved": "Thank you! Your request has been saved. A manager will reach out shortly.",
+      "successDemo": "Thank you! Request received (add Neon DATABASE_URL in .env.local to persist inquiries).",
+      "errorValidation": "Please enter your name, phone number, and vehicle details.",
+      "errorServer": "Something went wrong. Please try again.",
+      "newRequest": "Send another request"
+    }
+  },
+  "Faq": {
+    "eyebrow": "Frequently asked questions",
+    "title": "Everything you need to know",
+    "items": {
+      "q1": {
+        "question": "How long does shipping from the USA to Georgia take?",
+        "answer": "Average transit takes 35–45 days depending on the departure port. East Coast hubs (NJ, Savannah, Miami) are usually faster than West Coast ports."
+      },
+      "q2": {
+        "question": "How are payments structured?",
+        "answer": "Payments happen in clear stages via official bank invoice: first the winning bid and auction fee, then shipping before the container arrives in Georgia."
+      },
+      "q3": {
+        "question": "Can you check a specific lot before I bid?",
+        "answer": "Yes. Share any Copart or IAAI link and we will review the damage, estimate the landed cost, and check its history for free."
+      },
+      "q4": {
+        "question": "What does the calculator total include?",
+        "answer": "It covers the auction bid, buyer fee, US inland towing, ocean container shipping, our import service fee, and optionally full Georgian customs clearance."
+      }
+    }
+  },
+  "Floating": {
+    "whatsappLabel": "WhatsApp",
+    "callLabel": "Call"
+  },
+  "Footer": {
+    "description": "Reliable vehicle imports from Copart and IAAI US auctions to Georgia with complete documentation and tracking.",
+    "navigationTitle": "Navigation",
+    "contactTitle": "Contact",
+    "copyright": "© 2026 Taurus Auto. All rights reserved."
+  },
+  "Auth": {
+    "signInMetaTitle": "Sign In — Taurus Auto",
+    "signInMetaDesc": "Sign in to your Taurus Auto account to manage orders and track containers.",
+    "registerMetaTitle": "Register — Taurus Auto",
+    "registerMetaDesc": "Create your Taurus Auto account for direct Copart and IAAI bidding.",
+    "signInTitle": "Welcome back",
+    "signInSubtitle": "Sign in to manage your import requests and track live shipments.",
+    "registerTitle": "Create your account",
+    "registerSubtitle": "Register for free to access direct US auction bidding and order tracking.",
+    "experienceStep": {
+      "title": "Select your experience",
+      "subtitle": "If you are a dealer importing vehicles from the USA, we have powerful tools and exclusive dealer benefits waiting for you.",
+      "beginnerTitle": "Beginner Dealer",
+      "beginnerDesc": "Get guided auction access, innovative cost tools, and dedicated support designed to help you grow fast.",
+      "experiencedTitle": "Experienced Dealer",
+      "experiencedDesc": "Direct Copart & IAAI accounts, preferred dealer volume tariffs, and streamlined container logistics.",
+      "continue": "Continue",
+      "change": "Change"
+    },
+    "sideEyebrow": "Client Portal",
+    "sideTitle": "Your entire US car import in one place",
+    "sidePoints": {
+      "p1": "Live VIN & container tracking updates",
+      "p2": "Port inspection photos and invoices",
+      "p3": "Direct line to your dedicated manager"
+    },
+    "fullNameLabel": "Full name",
+    "fullNamePlaceholder": "Giorgi Beridze",
+    "emailLabel": "Email address",
+    "emailPlaceholder": "name@example.com",
+    "phoneLabel": "Phone / WhatsApp",
+    "phonePlaceholder": "+995 5XX XX XX XX",
+    "passwordLabel": "Password",
+    "passwordPlaceholder": "At least 8 characters",
+    "confirmPasswordLabel": "Confirm password",
+    "confirmPasswordPlaceholder": "Re-enter your password",
+    "signInSubmit": "Sign In",
+    "signingIn": "Signing in...",
+    "registerSubmit": "Create Account",
+    "registering": "Creating...",
+    "noAccountPrompt": "Don't have an account yet?",
+    "createAccountLink": "Register",
+    "haveAccountPrompt": "Already have an account?",
+    "signInLink": "Sign In",
+    "backHome": "Back to homepage",
+    "errors": {
+      "validation": "Please fill in all required fields correctly.",
+      "weakPassword": "Password must be at least 8 characters long.",
+      "passwordMismatch": "Passwords do not match.",
+      "emailExists": "An account with this email already exists.",
+      "invalidCredentials": "Invalid email or password.",
+      "dbUnconfigured": "Authentication requires Neon DATABASE_URL configured in .env.local.",
+      "server": "Something went wrong. Please try again."
+    }
+  }
+}
