@@ -111,10 +111,13 @@ export function Navbar() {
 
           {user ? (
             <div className="hidden items-center gap-2 sm:flex">
-              <span className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-1.5 text-[14px] font-medium text-zinc-900 lg:text-[15px]">
+              <Link
+                href="/dashboard"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-1.5 text-[14px] font-medium text-zinc-900 transition hover:border-[#dc2626]/40 hover:bg-red-50/40 lg:text-[15px]"
+              >
                 <User className="h-4 w-4 text-[#dc2626]" />
                 <span className="max-w-[100px] truncate">{firstName}</span>
-              </span>
+              </Link>
               <button
                 type="button"
                 onClick={() => void handleSignOut()}
@@ -191,10 +194,14 @@ export function Navbar() {
               <div className="mt-2 border-t border-zinc-200 pt-3">
                 {user ? (
                   <div className="flex items-center justify-between gap-2 px-1">
-                    <span className="inline-flex items-center gap-2 text-[15px] font-medium text-zinc-900">
+                    <Link
+                      href="/dashboard"
+                      onClick={() => setOpen(false)}
+                      className="inline-flex items-center gap-2 text-[15px] font-medium text-zinc-900 hover:text-[#dc2626]"
+                    >
                       <User className="h-4 w-4 text-[#dc2626]" />
                       {user.fullName}
-                    </span>
+                    </Link>
                     <button
                       type="button"
                       onClick={() => void handleSignOut()}

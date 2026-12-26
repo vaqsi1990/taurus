@@ -1,6 +1,7 @@
+import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
-import { getDb, isDatabaseConfigured } from "@/db";
-import { inquiries } from "@/db/schema";
+import { SESSION_COOKIE_NAME, verifySessionToken } from "@/lib/auth";
+import { createInquiry, listRecentInquiries } from "@/lib/inquiryStore";
 
 export const dynamic = "force-dynamic";
 
@@ -58,6 +59,24 @@ async function sendTelegramAlert(payload: {
   }
 }
 
+export async function GET() {
+  const cookieStore = await cookies();
+  const token = cookieStore.get(SESSION_COOKIE_NAME)?.value;
+  if (!token || !verifySessionToken(token)) {
+    return NextResponse.json(
+      { ok: false, error: "unauthorized" },
+      { status: 401 }
+    );
+  }
+
+  try {
+    const items = await listRecentInquiries(10);
+    return NextResponse.json({ ok: true, inquiries: items }, { status: 200 });
+  } catch {
+    return NextResponse.json({ ok: false, error: "server" }, { status: 500 });
+  }
+}
+
 export async function POST(request: Request) {
   let body: InquiryBody;
   try {
@@ -91,22 +110,17 @@ export async function POST(request: Request) {
     locale,
   });
 
-  if (!isDatabaseConfigured()) {
-    return NextResponse.json(
-      { ok: true, persisted: false, notified },
-      { status: 200 }
-    );
-  }
-
   try {
-    const db = getDb();
-    const [inserted] = await db
-      .insert(inquiries)
-      .values({ name, phone, carInfo, budget, locale })
-      .returning({ id: inquiries.id });
+    const created = await createInquiry({
+      name,
+      phone,
+      carInfo,
+      budget,
+      locale,
+    });
 
     return NextResponse.json(
-      { ok: true, persisted: true, notified, id: inserted?.id ?? null },
+      { ok: true, persisted: true, notified, id: created.id },
       { status: 201 }
     );
   } catch {

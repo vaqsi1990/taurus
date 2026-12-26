@@ -13,7 +13,7 @@ import type {
 } from "@/components/ImportCalculator";
 
 type ShowcaseCar = {
-  key: "lexus" | "mercedes" | "camry";
+  key: "giulia" | "prius" | "tesla";
   image: string;
   auction: Auction;
   lot: string;
@@ -29,46 +29,46 @@ type ShowcaseCar = {
 
 const SHOWCASE_CARS: ShowcaseCar[] = [
   {
-    key: "lexus",
-    image: "/images/cars/lexus-es.jpg",
+    key: "giulia",
+    image: "/images/cars/alfa-giulia.jpg",
     auction: "copart",
     lot: "49821304",
-    location: "nj",
-    vehicleType: "sedan",
-    bid: 13200,
-    delivered: 15985,
-    marketPrice: 21500,
-    year: 2021,
-    engineCc: 3500,
-    fuel: "petrol",
-  },
-  {
-    key: "mercedes",
-    image: "/images/cars/mercedes-glc.jpg",
-    auction: "iaai",
-    lot: "38710429",
     location: "ga",
-    vehicleType: "suv",
-    bid: 15800,
-    delivered: 18940,
-    marketPrice: 24800,
-    year: 2020,
+    vehicleType: "sedan",
+    bid: 7350,
+    delivered: 10000,
+    marketPrice: 14800,
+    year: 2021,
     engineCc: 2000,
     fuel: "petrol",
   },
   {
-    key: "camry",
-    image: "/images/cars/toyota-camry.jpg",
-    auction: "copart",
+    key: "prius",
+    image: "/images/cars/toyota-prius.jpg",
+    auction: "iaai",
+    lot: "38710429",
+    location: "nj",
+    vehicleType: "sedan",
+    bid: 9090,
+    delivered: 11700,
+    marketPrice: 16200,
+    year: 2022,
+    engineCc: 1800,
+    fuel: "hybrid",
+  },
+  {
+    key: "tesla",
+    image: "/images/cars/tesla-model3.jpg",
+    auction: "manheim",
     lot: "51042887",
     location: "fl",
     vehicleType: "sedan",
-    bid: 11400,
-    delivered: 14235,
-    marketPrice: 18500,
-    year: 2022,
-    engineCc: 2500,
-    fuel: "hybrid",
+    bid: 11850,
+    delivered: 14500,
+    marketPrice: 20500,
+    year: 2021,
+    engineCc: 0,
+    fuel: "electric",
   },
 ];
 
@@ -78,7 +78,7 @@ function formatUsd(amount: number): string {
 
 export function ImportShowcase() {
   const t = useTranslations("Showcase");
-  const [activeKey, setActiveKey] = useState<ShowcaseCar["key"]>("lexus");
+  const [activeKey, setActiveKey] = useState<ShowcaseCar["key"]>("giulia");
 
   const activeCar =
     SHOWCASE_CARS.find((c) => c.key === activeKey) ?? SHOWCASE_CARS[0];

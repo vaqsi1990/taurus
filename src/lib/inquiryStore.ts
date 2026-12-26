@@ -1,0 +1,99 @@
+import { promises as fs } from "fs";
+import path from "path";
+import { desc } from "drizzle-orm";
+import { getDb, isDatabaseConfigured } from "@/db";
+import { inquiries } from "@/db/schema";
+
+export type StoredInquiry = {
+  id: number;
+  name: string;
+  phone: string;
+  carInfo: string;
+  budget: string | null;
+  locale: string;
+  createdAt: string;
+};
+
+const LOCAL_DIR = path.join(process.cwd(), ".local-data");
+const LOCAL_FILE = path.join(LOCAL_DIR, "inquiries.json");
+
+async function readLocalInquiries(): Promise<StoredInquiry[]> {
+  try {
+    const raw = await fs.readFile(LOCAL_FILE, "utf8");
+    const parsed = JSON.parse(raw) as StoredInquiry[];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+async function writeLocalInquiries(list: StoredInquiry[]): Promise<void> {
+  await fs.mkdir(LOCAL_DIR, { recursive: true });
+  await fs.writeFile(LOCAL_FILE, JSON.stringify(list, null, 2), "utf8");
+}
+
+export async function createInquiry(input: {
+  name: string;
+  phone: string;
+  carInfo: string;
+  budget: string | null;
+  locale: string;
+}): Promise<StoredInquiry> {
+  if (isDatabaseConfigured()) {
+    const db = getDb();
+    const [inserted] = await db
+      .insert(inquiries)
+      .values(input)
+      .returning();
+
+    return {
+      id: inserted.id,
+      name: inserted.name,
+      phone: inserted.phone,
+      carInfo: inserted.carInfo,
+      budget: inserted.budget,
+      locale: inserted.locale,
+      createdAt: inserted.createdAt.toISOString(),
+    };
+  }
+
+  const list = await readLocalInquiries();
+  const nextId =
+    list.reduce((max, item) => (item.id > max ? item.id : max), 0) + 1;
+  const created: StoredInquiry = {
+    id: nextId,
+    name: input.name,
+    phone: input.phone,
+    carInfo: input.carInfo,
+    budget: input.budget,
+    locale: input.locale,
+    createdAt: new Date().toISOString(),
+  };
+  list.unshift(created);
+  await writeLocalInquiries(list);
+  return created;
+}
+
+export async function listRecentInquiries(limit = 10): Promise<StoredInquiry[]> {
+  if (isDatabaseConfigured()) {
+    const db = getDb();
+    const rows = await db
+      .select()
+      .from(inquiries)
+      .orderBy(desc(inquiries.createdAt))
+      .limit(limit);
+
+    return rows.map((row) => ({
+      id: row.id,
+      name: row.name,
+      phone: row.phone,
+      carInfo: row.carInfo,
+      budget: row.budget,
+      locale: row.locale,
+      createdAt: row.createdAt.toISOString(),
+    }));
+  }
+
+  const list = await readLocalInquiries();
+  return list.slice(0, limit);
+}

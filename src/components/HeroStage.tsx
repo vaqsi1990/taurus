@@ -6,7 +6,6 @@ import {
   ArrowRight,
   CheckCircle2,
   Loader2,
-  MessageCircle,
   PackageSearch,
   Search,
   Ship,
@@ -15,7 +14,6 @@ import { AnimatePresence, motion, useScroll, useTransform } from "motion/react";
 import { useTranslations } from "next-intl";
 import type { Auction, Port } from "@/components/ImportCalculator";
 import { useSmoothScroll } from "@/components/SmoothScrollProvider";
-import { COMPANY } from "@/lib/company";
 
 type TrackShipment = {
   vin: string;
@@ -203,15 +201,13 @@ export function HeroStage() {
               {t("primaryCta")}
               <ArrowRight className="h-4 w-4" />
             </button>
-            <a
-              href={`https://wa.me/${COMPANY.phoneDigits}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-emerald-400/40 bg-emerald-500/20 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-md transition hover:bg-emerald-500/35"
+            <button
+              type="button"
+              onClick={() => scrollToTarget("#contact")}
+              className="inline-flex cursor-pointer items-center justify-center rounded-full border border-white/30 bg-white/10 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-md transition hover:bg-white/20"
             >
-              <MessageCircle className="h-4 w-4 text-emerald-300" />
-              {t("whatsappCta")}
-            </a>
+              {t("secondaryCta")}
+            </button>
           </motion.div>
         </div>
       </div>

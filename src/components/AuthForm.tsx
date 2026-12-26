@@ -104,7 +104,7 @@ export function AuthForm({ mode }: { mode: "sign-in" | "register" }) {
       }
 
       window.dispatchEvent(new Event("auth-changed"));
-      router.push("/");
+      router.push("/dashboard");
       router.refresh();
     } catch {
       setError(t("errors.server"));

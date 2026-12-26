@@ -75,23 +75,23 @@
     "customCardDesc": "Send us your desired make, year, or any Copart/IAAI lot link and we will source and verify the best match.",
     "customCardCta": "Request custom search",
     "cars": {
-      "lexus": {
-        "name": "2021 Lexus ES 350",
-        "specs": "3.5L V6 · 41,200 mi · Run & Drive",
-        "hub": "New York / NJ",
-        "note": "Minor rear bumper damage, clean Carfax history."
-      },
-      "mercedes": {
-        "name": "2020 Mercedes-Benz GLC 300",
-        "specs": "2.0L Turbo 4MATIC · 38,500 mi",
+      "giulia": {
+        "name": "2021 Alfa Romeo Giulia",
+        "specs": "2.0L Turbo · 36,400 mi · Run & Drive",
         "hub": "Savannah, GA",
-        "note": "Verified service records, single US owner."
+        "note": "Real featured offer with full expenses up to Poti port and clean Carfax history."
       },
-      "camry": {
-        "name": "2022 Toyota Camry SE",
-        "specs": "2.5L Hybrid · 29,400 mi · Run & Drive",
+      "prius": {
+        "name": "2022 Toyota Prius",
+        "specs": "1.8L Hybrid · 31,200 mi · Run & Drive",
+        "hub": "New York / NJ",
+        "note": "Top-value hybrid delivered to Poti with discounted Georgian hybrid excise."
+      },
+      "tesla": {
+        "name": "2021 Tesla Model 3",
+        "specs": "Electric · 350–400 km · 0₾ Excise",
         "hub": "Miami, FL",
-        "note": "Efficient sedan delivered in 39 days via container."
+        "note": "11–15₾ average charging cost and 0₾ Georgian excise tax on left-hand-drive EVs."
       }
     }
   },
@@ -288,11 +288,27 @@
       "submit": "Send Request",
       "submitting": "Sending...",
       "successSaved": "Thank you! Your request has been saved. A manager will reach out shortly.",
-      "successDemo": "Thank you! Request received (add Neon DATABASE_URL in .env.local to persist inquiries).",
+      "successDemo": "Thank you! Your request has been saved. A manager will reach out shortly.",
       "errorValidation": "Please enter your name, phone number, and vehicle details.",
       "errorServer": "Something went wrong. Please try again.",
       "newRequest": "Send another request"
     }
+  },
+  "Dashboard": {
+    "metaTitle": "Client Portal — Taurus Auto",
+    "metaDesc": "Track your containers, view quotes, and manage your Taurus Auto dealer account.",
+    "welcome": "Welcome back",
+    "dealerTierLabel": "Account tier",
+    "activeShipmentsTitle": "Active Shipments",
+    "recentInquiriesTitle": "Recent Quote Requests",
+    "noInquiries": "No quote requests yet. Submit a request from the homepage to see it appear here live.",
+    "newQuoteCta": "New Quote Request",
+    "openCalcCta": "Open Calculator",
+    "whatsappManager": "Manager on WhatsApp",
+    "signInRequired": "Please sign in to access your Taurus Auto portal.",
+    "goSignIn": "Sign In",
+    "statusTransit": "Ocean Transit",
+    "statusArrived": "Arrived in Port"
   },
   "Faq": {
     "eyebrow": "Frequently asked questions",
@@ -377,7 +393,7 @@
       "passwordMismatch": "Passwords do not match.",
       "emailExists": "An account with this email already exists.",
       "invalidCredentials": "Invalid email or password.",
-      "dbUnconfigured": "Authentication requires Neon DATABASE_URL configured in .env.local.",
+      "dbUnconfigured": "Service is temporarily unavailable. Please try again shortly.",
       "server": "Something went wrong. Please try again."
     }
   }

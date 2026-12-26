@@ -2,16 +2,27 @@ import {
   ArrowRight,
   Clock,
   Container,
-  ExternalLink,
   Mail,
   MapPin,
-  MessageCircle,
   Phone,
   ShieldCheck,
   Ship,
   Star,
   Zap,
 } from "lucide-react";
+
+function FacebookIcon({ className = "h-4 w-4" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+      className={className}
+    >
+      <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" />
+    </svg>
+  );
+}
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { AuctionMarquee } from "@/components/AuctionMarquee";
 import { FaqAccordion } from "@/components/FaqAccordion";
@@ -210,15 +221,6 @@ export default async function HomePage({
                   {/* Instant direct buttons */}
                   <div className="mt-6 flex flex-wrap gap-3">
                     <a
-                      href={`https://wa.me/${COMPANY.phoneDigits}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-xl bg-[#25D366] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#1ebe5b]"
-                    >
-                      <MessageCircle className="h-4 w-4" />
-                      {tQuote("whatsappButton")}
-                    </a>
-                    <a
                       href={`tel:+${COMPANY.phoneDigits}`}
                       className="inline-flex items-center gap-2 rounded-xl border border-zinc-300 bg-white px-5 py-3 text-sm font-semibold text-zinc-900 transition hover:border-zinc-950"
                     >
@@ -231,7 +233,7 @@ export default async function HomePage({
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 rounded-xl border border-[#1877F2]/30 bg-white px-5 py-3 text-sm font-semibold text-[#1877F2] transition hover:bg-[#1877F2]/5"
                     >
-                      <ExternalLink className="h-4 w-4" />
+                      <FacebookIcon className="h-4 w-4" />
                       {tQuote("facebookButton")}
                     </a>
                   </div>
@@ -343,10 +345,11 @@ export default async function HomePage({
                   href={COMPANY.facebookUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[#1877F2] hover:underline"
+                  aria-label="Facebook — Taurus Auto"
+                  title="Facebook — Taurus Auto"
+                  className="mt-4 inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#1877F2] text-white shadow-xs transition hover:bg-[#1465d1]"
                 >
-                  <ExternalLink className="h-3.5 w-3.5" />
-                  Facebook — Taurus Auto
+                  <FacebookIcon className="h-5 w-5" />
                 </a>
               </div>
 
