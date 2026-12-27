@@ -62,7 +62,8 @@ async function sendTelegramAlert(payload: {
 export async function GET() {
   const cookieStore = await cookies();
   const token = cookieStore.get(SESSION_COOKIE_NAME)?.value;
-  if (!token || !verifySessionToken(token)) {
+  const sessionUser = token ? verifySessionToken(token) : null;
+  if (!sessionUser) {
     return NextResponse.json(
       { ok: false, error: "unauthorized" },
       { status: 401 }
@@ -70,7 +71,7 @@ export async function GET() {
   }
 
   try {
-    const items = await listRecentInquiries(10);
+    const items = await listRecentInquiries(sessionUser.id, 10);
     return NextResponse.json({ ok: true, inquiries: items }, { status: 200 });
   } catch {
     return NextResponse.json({ ok: false, error: "server" }, { status: 500 });
@@ -110,8 +111,13 @@ export async function POST(request: Request) {
     locale,
   });
 
+  const cookieStore = await cookies();
+  const token = cookieStore.get(SESSION_COOKIE_NAME)?.value;
+  const sessionUser = token ? verifySessionToken(token) : null;
+
   try {
     const created = await createInquiry({
+      userId: sessionUser?.id ?? null,
       name,
       phone,
       carInfo,

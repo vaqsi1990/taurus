@@ -2,52 +2,9 @@ import { eq, or, sql } from "drizzle-orm";
 import { NextRequest, NextResponse } from "next/server";
 import { getDb, isDatabaseConfigured } from "@/db";
 import { shipments } from "@/db/schema";
+import { findDemoShipment } from "@/lib/demoShipments";
 
 export const dynamic = "force-dynamic";
-
-type ShipmentPayload = {
-  vin: string;
-  containerNumber: string;
-  vehicle: string;
-  originPort: string;
-  destinationPort: string;
-  stageIndex: number;
-  eta: string;
-  demo?: boolean;
-};
-
-const DEMO_SHIPMENTS: Record<string, ShipmentPayload> = {
-  "58ABZ1B19MU104821": {
-    vin: "58ABZ1B19MU104821",
-    containerNumber: "MSCU4829104",
-    vehicle: "2021 Lexus ES 350",
-    originPort: "Savannah, GA",
-    destinationPort: "Poti, GE",
-    stageIndex: 2,
-    eta: "11 days",
-    demo: true,
-  },
-  MSCU4829104: {
-    vin: "58ABZ1B19MU104821",
-    containerNumber: "MSCU4829104",
-    vehicle: "2021 Lexus ES 350",
-    originPort: "Savannah, GA",
-    destinationPort: "Poti, GE",
-    stageIndex: 2,
-    eta: "11 days",
-    demo: true,
-  },
-  TAURUS2026: {
-    vin: "4T1G11AK4NU642910",
-    containerNumber: "HLXU9041227",
-    vehicle: "2022 Toyota Camry SE",
-    originPort: "Miami, FL",
-    destinationPort: "Batumi, GE",
-    stageIndex: 3,
-    eta: "Arrived",
-    demo: true,
-  },
-};
 
 export async function GET(request: NextRequest) {
   const rawQuery = request.nextUrl.searchParams.get("q") ?? "";
@@ -96,7 +53,7 @@ export async function GET(request: NextRequest) {
     }
   }
 
-  const demo = DEMO_SHIPMENTS[code];
+  const demo = findDemoShipment(code);
   if (demo) {
     return NextResponse.json({ ok: true, shipment: demo }, { status: 200 });
   }

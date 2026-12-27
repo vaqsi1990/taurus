@@ -29,11 +29,12 @@ export async function AuthPageShell({
           {/* Editorial visual panel matching client bull banner */}
           <div className="relative hidden overflow-hidden rounded-3xl bg-[#0E1116] text-[#FCFEFB] shadow-xl lg:col-span-5 lg:flex lg:flex-col lg:justify-end">
             <Image
-              src="/images/hero-banner.jpg"
+              src="/images/hero-main.jpg"
               alt="Taurus Auto"
               fill
+              quality={90}
               sizes="42vw"
-              className="object-cover object-center opacity-85"
+              className="object-cover object-[70%_center] opacity-90"
             />
             <div
               aria-hidden="true"

@@ -64,9 +64,9 @@ export async function generateMetadata({
       url: `/${resolvedLocale}`,
       images: [
         {
-          url: "/images/hero-banner.jpg",
-          width: 1024,
-          height: 576,
+          url: "/images/hero-main.jpg",
+          width: 1344,
+          height: 756,
           alt: "Taurus Auto — US Car Import to Georgia",
         },
       ],
@@ -75,7 +75,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title,
       description,
-      images: ["/images/hero-banner.jpg"],
+      images: ["/images/hero-main.jpg"],
     },
   };
 }

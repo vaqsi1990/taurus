@@ -45,13 +45,13 @@ const TYPE_ADJUSTMENT: Record<VehicleType, number> = {
   pickup: 360,
 };
 
-const YEARS = [2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019, 2018, 2017, 2016];
+const CURRENT_YEAR = new Date().getFullYear();
+const YEARS = Array.from({ length: 11 }, (_, i) => CURRENT_YEAR - i);
 const ENGINE_OPTIONS = [1500, 1800, 2000, 2400, 2500, 3000, 3500, 4000, 4400, 5000];
 
 const SERVICE_FEE = 450;
 const GEL_PER_USD = 2.72;
 const FIXED_CUSTOMS_FEES_GEL = 480; // clearance + declaration + plates + MIA registration + acts
-const CURRENT_YEAR = 2026;
 
 function calcAuctionFee(bid: number, auction: Auction): number {
   const base =
@@ -150,8 +150,12 @@ export function ImportCalculator() {
       if (custom.detail?.port) setPort(custom.detail.port);
       if (typeof custom.detail?.bid === "number") setBid(custom.detail.bid);
       if (typeof custom.detail?.year === "number") setYear(custom.detail.year);
-      if (typeof custom.detail?.engineCc === "number")
+      if (
+        typeof custom.detail?.engineCc === "number" &&
+        ENGINE_OPTIONS.includes(custom.detail.engineCc)
+      ) {
         setEngineCc(custom.detail.engineCc);
+      }
       if (custom.detail?.fuel) setFuel(custom.detail.fuel);
     }
 

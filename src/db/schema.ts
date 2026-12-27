@@ -8,6 +8,7 @@ import {
 
 export const inquiries = pgTable("inquiries", {
   id: serial("id").primaryKey(),
+  userId: integer("user_id"),
   name: text("name").notNull(),
   phone: text("phone").notNull(),
   carInfo: text("car_info").notNull(),

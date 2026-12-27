@@ -24,7 +24,6 @@ function FacebookIcon({ className = "h-4 w-4" }: { className?: string }) {
   );
 }
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { AuctionMarquee } from "@/components/AuctionMarquee";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { FloatingContact } from "@/components/FloatingContact";
 import { HeroStage } from "@/components/HeroStage";
@@ -74,9 +73,6 @@ export default async function HomePage({
         <main>
           {/* Photorealistic big full-bleed hero + 2-tab Quote & Live VIN Tracking dock */}
           <HeroStage />
-
-         
-         
 
           {/* Interactive split showcase with real Tbilisi market savings */}
           <ImportShowcase />

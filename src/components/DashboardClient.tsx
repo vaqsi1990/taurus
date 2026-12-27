@@ -15,6 +15,7 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import type { SessionUser } from "@/lib/auth";
 import { COMPANY } from "@/lib/company";
+import { DEMO_SHIPMENTS_LIST } from "@/lib/demoShipments";
 
 type InquiryRow = {
   id: number;
@@ -24,25 +25,6 @@ type InquiryRow = {
   budget: string | null;
   createdAt: string;
 };
-
-const DEMO_SHIPMENTS = [
-  {
-    vehicle: "2021 Alfa Romeo Giulia",
-    vin: "58ABZ1B19MU104821",
-    container: "MSCU4829104",
-    route: "Savannah, GA → Poti, GE",
-    stageIndex: 2,
-    eta: "11 days",
-  },
-  {
-    vehicle: "2022 Toyota Prius Hybrid",
-    vin: "4T1G11AK4NU642910",
-    container: "HLXU9041227",
-    route: "New York, NJ → Batumi, GE",
-    stageIndex: 3,
-    eta: "Arrived",
-  },
-];
 
 export function DashboardClient() {
   const t = useTranslations("Dashboard");
@@ -182,7 +164,7 @@ export function DashboardClient() {
           </div>
 
           <div className="mt-5 space-y-5">
-            {DEMO_SHIPMENTS.map((ship) => (
+            {DEMO_SHIPMENTS_LIST.map((ship) => (
               <div
                 key={ship.vin}
                 className="rounded-2xl border border-zinc-200 bg-zinc-50/70 p-5"
@@ -193,7 +175,7 @@ export function DashboardClient() {
                       {ship.vehicle}
                     </h3>
                     <p className="mt-0.5 font-mono text-xs text-zinc-500">
-                      VIN: {ship.vin} · {ship.container}
+                      VIN: {ship.vin} · {ship.containerNumber}
                     </p>
                   </div>
                   <span
@@ -210,7 +192,9 @@ export function DashboardClient() {
                 </div>
 
                 <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-600">
-                  <span>{ship.route}</span>
+                  <span>
+                    {ship.originPort} → {ship.destinationPort}
+                  </span>
                   <span className="font-semibold text-zinc-900">
                     {tHero("trackEta")}: {ship.eta}
                   </span>

@@ -67,7 +67,7 @@ const SHOWCASE_CARS: ShowcaseCar[] = [
     delivered: 14500,
     marketPrice: 20500,
     year: 2021,
-    engineCc: 0,
+    engineCc: 2000,
     fuel: "electric",
   },
 ];

@@ -53,7 +53,7 @@ export function HeroStage() {
     offset: ["start start", "end start"],
   });
 
-  const imgScale = useTransform(scrollYProgress, [0, 1], [1, 1.07]);
+  const imgScale = useTransform(scrollYProgress, [0, 1], [1, 1.04]);
   const imgY = useTransform(scrollYProgress, [0, 1], ["0%", "5%"]);
 
   function handleDockSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -126,23 +126,24 @@ export function HeroStage() {
           className="absolute inset-0 will-change-transform"
         >
           <Image
-            src="/images/hero-banner.jpg"
+            src="/images/hero-main.jpg"
             alt={t("bannerAlt")}
             fill
             priority
+            quality={90}
             sizes="100vw"
-            className="object-cover object-center"
+            className="object-cover object-[70%_center] sm:object-center"
           />
         </motion.div>
 
-        {/* Banner-matched obsidian + subtle crimson shadow scrim keeping bull & logos vivid */}
+        {/* Obsidian shadow scrim tuned for crisp left-side typography while keeping vehicles vivid */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0E1116]/90 via-[#0E1116]/42 via-38% to-[#0E1116]/15"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0E1116]/85 via-[#0E1116]/25 via-32% to-transparent"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0E1116]/65 via-[#0E1116]/20 to-transparent"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0E1116]/80 via-[#0E1116]/30 to-transparent"
         />
 
         {/* Text on Left Negative Space */}
